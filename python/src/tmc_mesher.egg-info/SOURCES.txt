@@ -1,0 +1,16 @@
+LICENSE.md
+README.md
+pyproject.toml
+setup.cfg
+setup.py
+/workspace/mc/MarchingCubes.cpp
+src/tmc_mesher/__init__.py
+src/tmc_mesher/_tmc_module.cpp
+src/tmc_mesher.egg-info/PKG-INFO
+src/tmc_mesher.egg-info/SOURCES.txt
+src/tmc_mesher.egg-info/dependency_links.txt
+src/tmc_mesher.egg-info/not-zip-safe
+src/tmc_mesher.egg-info/requires.txt
+src/tmc_mesher.egg-info/top_level.txt
+src/tmc_mesher/examples/__init__.py
+src/tmc_mesher/examples/sphere.py

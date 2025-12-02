@@ -31,6 +31,29 @@ Execution:
 
 2) Output are the files `skull128.obj` and `skull128.off`.
 
+## Python bindings
+
+The `python/` directory contains a pybind11-based package that exposes the same
+meshing routine directly to NumPy. Build and install it in editable mode with:
+
+```
+cd python
+pip install -e .
+```
+
+Afterwards a 3-D scalar field can be turned into a mesh without writing
+temporary files:
+
+```python
+import numpy as np
+from tmc_mesher import compute_isosurface
+
+volume = np.random.rand(32, 32, 32)
+verts, faces = compute_isosurface(volume, iso_value=0.5)
+```
+
+See `tmc_mesher/examples/sphere.py` for a self-contained usage example.
+
 ## Folder cuda_tmc
 
 This folder contains a CUDA implementation of the topologically correct iso-surface algorithm presented in [1]. This implementation optionally generates a halfedge or a shared vertex data structure for the triangle mesh. We do not include a `main` function to run the code. The class `MarchingCubed` implements two different methods to generate iso-surfaces from volume data: `mc_halfedge()` generates a halfedge data structure and `mc_sharedvertex()` generates a indexed face set (shared vertex) data structure.

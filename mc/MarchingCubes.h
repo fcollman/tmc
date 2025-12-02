@@ -300,6 +300,21 @@ namespace tmc {
  		 */
         void operator() (const double i0,const std::string& i_file, const bool c_flag, const bool obj_flag, const std::string& o_objF, const bool off_flag, const std::string& o_offF);
 
+        /// Populate the uniform grid from raw scalar data and run the meshing algorithm.
+        void compute_from_array(const double i0,
+                                const double* scalars,
+                                const int nx,
+                                const int ny,
+                                const int nz,
+                                const double dx,
+                                const double dy,
+                                const double dz);
+
+        /// Access the generated vertex positions.
+        const std::vector<Point>& points() const { return m_points; }
+
+        /// Access the generated triangle indices (as copies).
+        std::vector<std::array<int,3>> triangles() const;
 
     private:
         /// Input scalar data on uniform grid.
