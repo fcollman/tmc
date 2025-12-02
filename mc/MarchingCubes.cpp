@@ -6,6 +6,7 @@
 //
 
 #include "MarchingCubes.h"
+#include <stdexcept>
 
 
 void
@@ -140,6 +141,57 @@ tmc::MarchingCubes::operator() (const double i0, const std::string& i_file,const
 		}
 	}
 	return;
+}
+
+void tmc::MarchingCubes::compute_from_array(const double i0,
+                                            const double* scalars,
+                                            const int nx,
+                                            const int ny,
+                                            const int nz,
+                                            const double dx,
+                                            const double dy,
+                                            const double dz)
+{
+	if (!scalars) {
+		throw std::invalid_argument("scalar buffer must not be null");
+	}
+	if (nx < 2 || ny < 2 || nz < 2) {
+		throw std::invalid_argument("grid resolution must be at least 2 in every dimension");
+	}
+	if (dx <= 0 || dy <= 0 || dz <= 0) {
+		throw std::invalid_argument("grid spacing must be positive");
+	}
+
+	clear_all();
+
+	m_nx = nx;
+	m_ny = ny;
+	m_nz = nz;
+	m_dx = dx;
+	m_dy = dy;
+	m_dz = dz;
+
+	const double xmax = m_dx * (m_nx - 1.);
+	const double ymax = m_dy * (m_ny - 1.);
+	const double zmax = m_dz * (m_nz - 1.);
+	std::array<Point, 8> bb;
+	bb[0] = Point{ { 0, 0, 0 } };
+	bb[1] = Point{ { xmax, 0, 0 } };
+	bb[2] = Point{ { 0, ymax, 0 } };
+	bb[3] = Point{ { xmax, ymax, 0 } };
+	bb[4] = Point{ { 0, 0, zmax } };
+	bb[5] = Point{ { xmax, 0, zmax } };
+	bb[6] = Point{ { 0, ymax, zmax } };
+	bb[7] = Point{ { xmax, ymax, zmax } };
+
+	m_ugrid.init(m_nx, m_ny, m_nz, bb);
+	const size_t total = static_cast<size_t>(m_nx) * static_cast<size_t>(m_ny) * static_cast<size_t>(m_nz);
+	for (size_t idx = 0; idx < total; ++idx) {
+		m_ugrid.scalar(static_cast<int>(idx), scalars[idx]);
+	}
+
+	m_ugrid.gradient();
+	t_mc(i0);
 }
 
 
@@ -2223,4 +2275,14 @@ void tmc::MarchingCubes::connectivity()
     std::cout << " connectivity has changed " << nr_ocorrections << " triangle orientations\n";
     std::cout << " connectivity found " << t_nrcomps << " components" << std::endl;
 
+}
+
+std::vector<std::array<int, 3>> tmc::MarchingCubes::triangles() const
+{
+	std::vector<std::array<int, 3>> tris;
+	tris.reserve(m_triangles.size());
+	for (const auto& tri : m_triangles) {
+		tris.push_back(std::array<int, 3>{ tri.v[0], tri.v[1], tri.v[2] });
+	}
+	return tris;
 }
