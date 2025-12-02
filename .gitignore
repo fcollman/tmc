@@ -40,3 +40,75 @@ dmc/dmc.exp
 dmc/dmc.lib
 dmc/dmc_mesh_quad.obj
 dmc/dmc_mesh_tris.obj
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Jupyter
+.ipynb_checkpoints
+
+# pyenv / pipenv
+.python-version
+Pipfile.lock
+
+# Virtual environments
+env/
+.env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# mypy / pytype
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+
+# C extensions
+*.so
+
+# VS Code python artifacts
+.ruff_cache/
